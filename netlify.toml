@@ -1,0 +1,4 @@
+# Netlify publikuje tylko grę (index.html + assets), bez README, briefów i narzędzi.
+[build]
+  command = "rm -rf dist && mkdir dist && cp index.html dist/ && cp -R assets dist/ && rm -rf dist/assets/gen dist/assets/ref"
+  publish = "dist"
