@@ -1,4 +1,6 @@
 # Netlify publikuje tylko grę (index.html + assets), bez README, briefów i narzędzi.
+# Grafiki i czcionka leżą w katalogu głównym repo, więc build układa je w dist/assets
+# (gra ładuje je z assets/*.png|jpg oraz assets/fonts/*.ttf).
 [build]
-  command = "rm -rf dist && mkdir dist && cp index.html dist/ && cp -R assets dist/ && rm -rf dist/assets/gen dist/assets/ref"
+  command = "rm -rf dist && mkdir -p dist/assets/fonts && cp index.html dist/ && cp *.png *.jpg dist/assets/ && cp *.ttf dist/assets/fonts/"
   publish = "dist"
